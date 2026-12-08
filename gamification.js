@@ -1,0 +1,5 @@
+const G={lvl:x=>Math.floor(Math.sqrt(x/100))+1,base:l=>100*(l-1)**2,
+ACH:[{id:'a1',t:'🥇 Primeira Missão',c:s=>s.done>=1},{id:'a2',t:'🎸 100 Exercícios',c:s=>s.done>=100},{id:'a3',t:'🔥 7 Dias Consecutivos',c:s=>s.streak>=7},{id:'a4',t:'⏱ 10 Horas de Prática',c:s=>s.minutes>=600},{id:'a5',t:'⭐ Nível 5',c:s=>G.lvl(s.xp)>=5},{id:'a6',t:'👂 Ouvido Afiado (50 acertos)',c:s=>(s.stats.Ouvido||{ok:0}).ok>=50},{id:'a7',t:'🎼 Mestre da Pentatônica',c:s=>!!(s.trail.t0&&s.trail.t1)},{id:'a8',t:'⚡ Rei do Alternate Picking',c:s=>(s.tech.alt||0)>=160}],
+toast(m){const t=document.getElementById('toast');t.textContent=m;t.className='show';setTimeout(()=>t.className='',2600)},
+add(S,xp){const l0=G.lvl(S.xp);S.xp+=xp;const d=new Date().toISOString().slice(0,10);if(S.last!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=d}
+let m=`+${xp} XP`;if(G.lvl(S.xp)>l0)m=`🎉 NÍVEL ${G.lvl(S.xp)}!`;G.ACH.forEach(a=>{if(!S.ach.includes(a.id)&&a.c(S)){S.ach.push(a.id);m=`🏆 Conquista: ${a.t}`}});G.toast(m)}};
