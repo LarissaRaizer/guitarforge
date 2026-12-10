@@ -100,3 +100,70 @@ label.file{cursor:pointer;border:1px solid #3a3a52;border-radius:10px;padding:8p
 #slmsg .card{padding:10px 14px}#slmsg p{margin:6px 0}
 .slhead button{white-space:nowrap}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px}.sw button{flex:none}
+
+/* ===== v12: capa, ícone do microfone e telas grandes ===== */
+#capa{position:fixed;inset:0;z-index:20;background:#000;color:#f2f2f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:16px;transition:opacity .4s;overflow:auto}
+#capa.sai{opacity:0;pointer-events:none}
+#capa img{width:min(100%,460px);max-height:56vh;object-fit:contain}
+.capa-txt{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#capa h1{font:400 clamp(2.8rem,10vmin,6.5rem)/1 Metal,system-ui;margin:0;color:#f3e7c9;text-shadow:3px 3px 0 #b91c1c}
+#capa button{font:400 1.5rem Metal,system-ui;letter-spacing:3px;padding:10px 46px}
+#capa small{color:#9a9ab0}
+@media (orientation:landscape){#capa{flex-direction:row-reverse;gap:6vw}#capa img{width:auto;max-width:55vw;max-height:94vh}}
+#micbtn{display:inline-flex;align-items:center;color:var(--mu)}#micbtn.on{background:linear-gradient(90deg,var(--pu),var(--bl));border-color:transparent;color:#fff}#micbtn.on .corte{display:none}
+#micerr{grid-column:1/-1;order:-1}
+
+@media (min-width:900px){
+ body:not([data-view=menu]){font-size:18px}
+ #main,#main:has(#fb),#main:has(#fg){max-width:1500px;padding:10px 24px}
+ #fb table,#fg table{width:100%;table-layout:fixed}
+ #fb td,#fg td,#fb table td,#fg table td{width:auto!important;min-width:0!important;height:clamp(34px,6.2vh,62px)!important;font-size:15px}
+ .fb .dot{width:clamp(26px,4.4vh,40px);height:clamp(26px,4.4vh,40px);line-height:clamp(26px,4.4vh,40px);font-size:clamp(12px,1.9vh,16px)}
+ /* Braço: controles lado a lado, braço na largura toda */
+ #main:has(>#fb){display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:stretch}
+ #main:has(>#fb)>*{grid-column:1/-1;order:5}
+ #main:has(>#fb)>.card{margin:6px 0;padding:10px 14px}
+ #main:has(>#fb)>.card:nth-child(2){grid-column:1;order:1}
+ #main:has(>#fb)>.card:nth-child(3){grid-column:2;order:1}
+ #main:has(>#fb)>#fb{order:2;margin:4px 0}
+ #main:has(>#fb)>.card:first-child{grid-column:1;order:3}
+ #main:has(>#fb)>#fb+.card{grid-column:2;order:3}
+ /* Exercício: tablatura grande, braço ao lado da explicação */
+ #main:has(>.slhead){display:grid;grid-template-columns:2fr 1fr;gap:0 14px;align-items:start}
+ #main:has(>.slhead)>*{grid-column:1/-1}
+ #main:has(>.slhead)>.card{margin:6px 0;padding:10px 14px}
+ #main:has(>.slhead)>#slmsg{grid-column:2;grid-row:3}
+ #main:has(>.slhead)>.card:last-child{grid-column:1;grid-row:3}
+ #main:has(>.slhead)>#slmsg:empty+.card{grid-column:1/-1}
+ .tab table{font-size:20px}.tab td{min-width:44px;height:clamp(22px,3.6vh,34px)}
+ .slfb{margin:6px 0}.slfb td{height:clamp(28px,4.4vh,50px)!important;width:70px}.slfb .dot{width:28px;height:28px;line-height:28px}
+ /* Listas em colunas */
+ #main:has(>.wide){display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;align-items:start}
+ #main:has(>.wide)>.card{margin:0}#main>.wide{grid-column:1/-1}
+ #pbar{display:flex;justify-content:center;align-items:center;gap:18px}#pbar .chips{margin:0}
+ body.praticando{padding-bottom:130px}
+}
+@media (min-width:900px) and (orientation:landscape){
+ [data-view=menu] body,body[data-view=menu]{padding-bottom:0}
+ [data-view=menu] #main{padding:12px;max-width:none}
+ .stage{max-width:none;width:920px;display:grid;grid-template-columns:440px 430px;grid-template-areas:"hud poster" "titulo poster" "semana poster" "rack poster" "rodape rodape";column-gap:50px;align-content:center;align-items:center}
+ .stage>.hud{grid-area:hud}.stage>h1{grid-area:titulo;font-size:4.4rem}.stage>.week{grid-area:semana}.stage>.poster{grid-area:poster;margin:0}.stage>.rack{grid-area:rack}
+}
+@media (min-width:900px){
+ #main h3{margin:4px 0}
+ .tab td{height:clamp(20px,3.2vh,34px)}
+ #main:has(>.slhead)>.card .chips{margin:6px 0 4px}
+ #sldev{display:inline-block;margin-left:14px}#slheard{display:inline-block}#sldev select{padding:2px 8px}
+ #slnow .mu{display:inline;margin-left:10px}
+ .slfb td{height:clamp(24px,4vh,50px)!important;font-size:13px}.slfb .dot{width:22px;height:22px;line-height:22px;font-size:11px}
+ #main:has(#fg)>.card{margin:6px 0;padding:8px 14px}
+ #freg{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}#freg .chips,#freg .range{margin:0}
+ #fg{margin:6px 0}#fg td,#fg table td{height:clamp(30px,5.2vh,56px)!important}
+}
+@media (min-width:900px){.slfb table{width:100%}.slfb td.n0{width:60px!important}}
+
+/* ===== v13: rodapé (menu e capa) ===== */
+.rodape{font-size:.68rem;line-height:1.5;color:#8b8ba3;text-align:center}
+.stage>.rodape{grid-area:rodape;margin-top:14px}
+#capa{padding-bottom:52px}#capa .rodape{position:absolute;left:12px;right:12px;bottom:10px}
+@media (orientation:landscape){#capa img{max-height:86vh}}
